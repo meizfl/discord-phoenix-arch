@@ -1,0 +1,8 @@
+{
+  "version": "2.0.101024",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101024/full.distro",
+  "sha256": "a74aac982214bd3ba974d3764ddedcb07d6ef44f0abf331c63dc3fb450934b28",
+  "size": 347329231,
+  "release": "08122026",
+  "builder_commit": "472bb33f67f34b45362081dd2c584680752a4358"
+}
