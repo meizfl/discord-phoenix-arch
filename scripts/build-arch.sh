@@ -18,7 +18,11 @@ for package in "${packages[@]}"; do
     cp "$package" "dist/${name//:/_}"
     pacman -Qip "$package"
     zstd --test "$package"
+    actual=$(bsdtar -xOf "$package" opt/discord-phoenix/bin/discord-phoenix | sha256sum | cut -d ' ' -f1)
+    expected=$(node -p 'JSON.parse(require("fs").readFileSync("src/phoenix-patch-report.json", "utf8")).sha256')
+    [[ "$actual" == "$expected" ]] || { echo 'Packaged executable differs from verified executable' >&2; exit 1; }
 done
 cp src/phoenix-source.json dist/phoenix-source.json
+cp src/phoenix-patch-report.json dist/phoenix-patch-report.json
 cd dist
-sha256sum -- *.pkg.tar.zst phoenix-source.json > SHA256SUMS
+sha256sum -- *.pkg.tar.zst phoenix-source.json phoenix-patch-report.json > SHA256SUMS

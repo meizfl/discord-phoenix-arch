@@ -23,6 +23,12 @@ const result = spawnSync(process.execPath, [
 ], { stdio: 'inherit' });
 if (result.error) throw result.error;
 if (result.status !== 0) throw new Error(`Phoenix patcher failed (${result.status})`);
+const verification = spawnSync(process.execPath, [
+    resolve('verify-phoenix.mjs'), patcher,
+    resolve('phoenix/bin/discord-phoenix'), resolve('phoenix-patch-report.json')
+], { stdio: 'inherit' });
+if (verification.error) throw verification.error;
+if (verification.status !== 0) throw new Error('Phoenix access patch verification failed');
 await writeFile('phoenix-version', `${version}\n`);
 await writeFile('phoenix-source.json', JSON.stringify({
     version, url: String(info.url), sha256: info.sha256, size: info.size
