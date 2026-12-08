@@ -13,7 +13,7 @@ depends=('glibc' 'gcc-libs' 'alsa-lib' 'libxkbcommon' 'libxkbcommon-x11'
          'gst-plugins-bad' 'gst-libav' 'mesa' 'libsecret')
 optdepends=('xdg-utils: opening links in the default browser')
 options=('!strip' '!debug')
-makedepends=('nodejs>=24')
+makedepends=('nodejs>=24' 'aria2')
 _patcher_commit=d832927885590c29d9d800a48f1cbb631df428ac
 source=("phoenix-patcher-${_patcher_commit}.tar.gz::https://codeload.github.com/Vendicated/DiscordPhoenixPatcher/tar.gz/${_patcher_commit}"
         'build-phoenix.mjs'
@@ -22,7 +22,7 @@ source=("phoenix-patcher-${_patcher_commit}.tar.gz::https://codeload.github.com/
         'discord-phoenix.desktop'
         'discord-round-color-icon.svg')
 sha256sums=('9d4c88c0921fa177e82f79adf790fb9bbca10a692e56f52098cad01564617d4a'
-            '5ef4d46092a5bf84f8c676407592a9cc0a03606ca92f154da0dc65bcaf81da2d'
+            'fa46613f04da7a5c5f3c1381547bc045db13acaf784d4d38904b090df1c1c0d3'
             'a9fbbed1eabdd8723c427611c84c139907408b3acb8e8987d430a973482f4ff3'
             '1dcc09fe92915999d1ac5a89e2892aae44b7b667ce6c09d2ebd13561ed512f10'
             'dce14206806bf1435f7cc08503e4e2ada726959ae52b47eeea4a9d7f090c74ee'
@@ -31,7 +31,7 @@ sha256sums=('9d4c88c0921fa177e82f79adf790fb9bbca10a692e56f52098cad01564617d4a'
 prepare() {
     cd "$srcdir"
     patch --directory="DiscordPhoenixPatcher-${_patcher_commit}" -Np1 < phoenix-access-desktop.patch
-    node build-phoenix.mjs "DiscordPhoenixPatcher-${_patcher_commit}"
+    node build-phoenix.mjs "DiscordPhoenixPatcher-${_patcher_commit}" "$startdir/.cache/phoenix"
 }
 
 pkgver() {

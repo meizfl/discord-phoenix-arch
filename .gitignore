@@ -1,6 +1,8 @@
 /src/
 /pkg/
 /dist/
+/.cache/
+/.phoenix-downloads/
 /*.pkg.tar.*
 /*.src.tar.*
 /phoenix-patcher-*.tar.gz

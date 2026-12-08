@@ -25,16 +25,19 @@ version, official download URL, and archive checksum.
 
 ## Building locally
 
-Requires Arch Linux, `base-devel`, and Node.js 24 or newer:
+Requires Arch Linux, `base-devel`, Node.js 24 or newer, and `aria2`:
 
 ```bash
 git clone https://github.com/meizfl/discord-phoenix-arch.git
 cd discord-phoenix-arch
-sudo pacman -S --needed base-devel nodejs
+sudo pacman -S --needed base-devel nodejs aria2
 makepkg -sf
 ```
 
 Run the build as a regular user with internet access.
+Downloads use aria2 with up to 16 connections and progress updates every five seconds.
+Archives are cached by version and SHA-256 in `.cache/phoenix`, allowing interrupted
+downloads to resume and verified archives to be reused, including with clean builds.
 To build and install the package, use `makepkg -sfi`.
 The package version comes from Discord's manifest. `epoch=1` allows upgrades
 from earlier packages that used date-based versions. The patcher also enables Experiments by default.
