@@ -53,6 +53,13 @@ The release date is captured at the start of the job; GitHub may delay scheduled
 Builds run in an `archlinux:base-devel` container, with `makepkg` running as a non-root user.
 After a successful release, the bot commits `build-info.json` to the repository.
 This also keeps the repository active so GitHub does not disable the schedule
+
+## ⭐ Star this project!
+
+If you like it, hit that star button — it means the world! 🌟
+
+## For donations
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/V7V61YY60F)
 after 60 days without commits. No additional secrets are required: the workflow uses `GITHUB_TOKEN`.
 
 The Wayland window icon is associated with `com.discord.libdiscord.desktop`.
