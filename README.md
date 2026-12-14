@@ -2,7 +2,15 @@
 
 An Arch Linux x86_64 package builder for `discord-phoenix`.
 It downloads the latest development build from Discord's servers, verifies its
-SHA-256 against the official manifest, and packages the unmodified upstream client.
+SHA-256 against the official manifest, and applies [DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher).
+The patcher is pinned to a specific revision; the upstream client is downloaded afresh for each build.
+
+The build includes the desktop access fix discussed in
+[upstream PR #23](https://github.com/Vendicated/DiscordPhoenixPatcher/pull/23),
+plus Linux x86_64 GOT reference handling. Both November and December access
+experiments are patched. A present experiment with no recognized references
+fails the build. `phoenix-patch-report.json` records verification results,
+patched function offsets, and the executable's SHA-256.
 
 ## Installation
 
@@ -32,7 +40,7 @@ Archives are cached by version and SHA-256 in `.cache/phoenix`, allowing interru
 downloads to resume and verified archives to be reused, including with clean builds.
 To build and install the package, use `makepkg -sfi`.
 The package version comes from Discord's manifest. `epoch=1` allows upgrades
-from earlier packages that used date-based versions.
+from earlier packages that used date-based versions. The patcher also enables Experiments by default.
 
 ## Daily releases
 

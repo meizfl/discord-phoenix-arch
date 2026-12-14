@@ -10,6 +10,8 @@ on:
     paths:
       - PKGBUILD
       - build-phoenix.mjs
+      - verify-phoenix.mjs
+      - phoenix-access-desktop.patch
       - discord-phoenix.desktop
       - discord-round-color-icon.svg
       - scripts/**
@@ -37,14 +39,11 @@ jobs:
 
       - name: Build in Arch Linux
         run: |
-          restore_workspace_owner() {
-            sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE"
-          }
-          trap restore_workspace_owner EXIT
           docker run --rm \
             --volume "$GITHUB_WORKSPACE:/work" \
             --workdir /work \
             archlinux:base-devel bash scripts/build-arch.sh
+          sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE"
 
       - name: Publish dated release
         env:
@@ -57,7 +56,7 @@ jobs:
           {
             echo "Discord Phoenix ${version} for Arch Linux x86_64."
             echo
-            echo 'Built from the official Discord development distribution.'
+            echo 'Built from the official Discord development distribution using DiscordPhoenixPatcher.'
             echo 'Install the .pkg.tar.zst asset with sudo pacman -U <package>.'
             echo
             echo 'SHA-256 checksums are in SHA256SUMS; upstream provenance is in phoenix-source.json.'
