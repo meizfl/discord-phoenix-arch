@@ -40,7 +40,7 @@ Archives are cached by version and SHA-256 in `.cache/phoenix`, allowing interru
 downloads to resume and verified archives to be reused, including with clean builds.
 To build and install the package, use `makepkg -sfi`.
 The package version comes from Discord's manifest. `epoch=1` allows upgrades
-from earlier packages that used date-based versions. The patcher also enables Experiments by default.
+from earlier packages that used date-based versions. The optional Experiments settings patch is disabled (`--no-experiments`); the binary access patch remains enabled.
 
 ## Daily releases
 

@@ -30,7 +30,7 @@ if (download.status !== 0) throw new Error(`Phoenix download failed (${download.
 if ((await stat(archive)).size !== info.size) throw new Error('Downloaded archive size differs from manifest');
 const result = spawnSync(process.execPath, [
     `${patcher}/scripts/patchDesktop.ts`,
-    '--platform', 'linux', '--architecture', 'x64',
+    '--platform', 'linux', '--architecture', 'x64', '--no-experiments',
     '--input', archive, '--sha256', info.sha256,
     '--output', resolve('phoenix'), '--force'
 ], { stdio: 'inherit' });

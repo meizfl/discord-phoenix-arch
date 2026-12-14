@@ -39,6 +39,7 @@ jobs:
 
       - name: Build in Arch Linux
         run: |
+          scripts/update-upstream.sh
           docker run --rm \
             --volume "$GITHUB_WORKSPACE:/work" \
             --workdir /work \
@@ -85,7 +86,7 @@ jobs:
             dist/phoenix-source.json > build-info.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add build-info.json
+          git add PKGBUILD build-info.json
           if ! git diff --cached --quiet; then
             git commit -m "Record successful build ${RELEASE_TAG} [skip ci]"
             git push origin HEAD:main

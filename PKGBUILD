@@ -1,7 +1,7 @@
 pkgname=discord-phoenix
 # Updated by pkgver() from Discord's manifest during prepare().
-pkgver=2.0.101024
-pkgrel=2
+pkgver=2.0.101497
+pkgrel=1
 # Upstream 2.x versions must upgrade the earlier date-versioned local packages.
 epoch=1
 pkgdesc='Discord Phoenix development desktop client'
@@ -14,23 +14,20 @@ depends=('glibc' 'gcc-libs' 'alsa-lib' 'libxkbcommon' 'libxkbcommon-x11'
 optdepends=('xdg-utils: opening links in the default browser')
 options=('!strip' '!debug')
 makedepends=('nodejs>=24' 'aria2')
-_patcher_commit=d832927885590c29d9d800a48f1cbb631df428ac
+_patcher_commit=7c23b6f9089541c945c53e6f17e3625af518eba9
 source=("phoenix-patcher-${_patcher_commit}.tar.gz::https://codeload.github.com/Vendicated/DiscordPhoenixPatcher/tar.gz/${_patcher_commit}"
         'build-phoenix.mjs'
         'verify-phoenix.mjs'
-        'phoenix-access-desktop.patch'
         'discord-phoenix.desktop'
         'discord-round-color-icon.svg')
-sha256sums=('9d4c88c0921fa177e82f79adf790fb9bbca10a692e56f52098cad01564617d4a'
-            'fa46613f04da7a5c5f3c1381547bc045db13acaf784d4d38904b090df1c1c0d3'
+sha256sums=('54da9ddd4ab5ccc1ff09a4d49f29807ee4a5287a91d74d092dedf151ef7841cf'
+            'fee6f830425ac81eb0d915c5c7ce0814eea4db3ff32df649fedeb92da811be87'
             'a9fbbed1eabdd8723c427611c84c139907408b3acb8e8987d430a973482f4ff3'
-            '1dcc09fe92915999d1ac5a89e2892aae44b7b667ce6c09d2ebd13561ed512f10'
             'dce14206806bf1435f7cc08503e4e2ada726959ae52b47eeea4a9d7f090c74ee'
             '7d56ff3e1af37f18399a7db514c09384a056770f0db7d8211c35a4ce2d6f90c1')
 
 prepare() {
     cd "$srcdir"
-    patch --directory="DiscordPhoenixPatcher-${_patcher_commit}" -Np1 < phoenix-access-desktop.patch
     node build-phoenix.mjs "DiscordPhoenixPatcher-${_patcher_commit}" "$startdir/.cache/phoenix"
 }
 
