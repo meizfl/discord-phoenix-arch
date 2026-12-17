@@ -14,5 +14,5 @@ curl --fail --location --silent --show-error \
     -o "$archive"
 checksum=$(sha256sum "$archive" | cut -d ' ' -f1)
 
-sed -i -E "s/^_patcher_commit=.*/_patcher_commit=$commit/; s/^sha256sums=\('\''[^'\'' ]+'\''/sha256sums=('\''$checksum'\''/" PKGBUILD
+sed -i "s/^_patcher_commit=.*/_patcher_commit=$commit/; s/^sha256sums=.*/sha256sums=('$checksum'/" PKGBUILD
 echo "Pinned DiscordPhoenixPatcher $commit ($checksum)"

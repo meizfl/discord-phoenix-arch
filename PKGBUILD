@@ -14,13 +14,13 @@ depends=('glibc' 'gcc-libs' 'alsa-lib' 'libxkbcommon' 'libxkbcommon-x11'
 optdepends=('xdg-utils: opening links in the default browser')
 options=('!strip' '!debug')
 makedepends=('nodejs>=24' 'aria2')
-_patcher_commit=7c23b6f9089541c945c53e6f17e3625af518eba9
+_patcher_commit=3f3e5e4f73781f2b603329fd8400b7642d146d67
 source=("phoenix-patcher-${_patcher_commit}.tar.gz::https://codeload.github.com/Vendicated/DiscordPhoenixPatcher/tar.gz/${_patcher_commit}"
         'build-phoenix.mjs'
         'verify-phoenix.mjs'
         'discord-phoenix.desktop'
         'discord-round-color-icon.svg')
-sha256sums=('54da9ddd4ab5ccc1ff09a4d49f29807ee4a5287a91d74d092dedf151ef7841cf'
+sha256sums=('2aae2759ccbf1bd566936cedecfcb517d86fac50591a6d0ba55578ecf8843ae2'
             'fee6f830425ac81eb0d915c5c7ce0814eea4db3ff32df649fedeb92da811be87'
             'a9fbbed1eabdd8723c427611c84c139907408b3acb8e8987d430a973482f4ff3'
             'dce14206806bf1435f7cc08503e4e2ada726959ae52b47eeea4a9d7f090c74ee'
