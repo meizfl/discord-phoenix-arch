@@ -1,6 +1,6 @@
 pkgname=discord-phoenix
 # Updated by pkgver() from Discord's manifest during prepare().
-pkgver=2.0.101686
+pkgver=2.0.101991
 pkgrel=1
 # Upstream 2.x versions must upgrade the earlier date-versioned local packages.
 epoch=1
