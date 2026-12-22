@@ -3,6 +3,6 @@
   "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.102043/full.distro",
   "sha256": "7d77c3b393f61941f92a42d99645b19c43b705d450776570ec7ce0a825de6364",
   "size": 367373108,
-  "release": "21122026",
-  "builder_commit": "694171f5155d9b7bcea54e7c8d5540ac127791ea"
+  "release": "22122026",
+  "builder_commit": "5fe7f28b6f77d1d353e81caa78bc5d1e2f8b4b9b"
 }
