@@ -39,7 +39,6 @@ jobs:
 
       - name: Build in Arch Linux
         run: |
-          scripts/update-upstream.sh
           docker run --rm \
             --volume "$GITHUB_WORKSPACE:/work" \
             --workdir /work \

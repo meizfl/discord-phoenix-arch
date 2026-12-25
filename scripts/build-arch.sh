@@ -4,6 +4,7 @@ set -euo pipefail
 # Run inside an Arch Linux container as root. makepkg itself runs unprivileged.
 cd /work
 pacman -Syu --noconfirm --needed base-devel nodejs git sudo
+scripts/update-upstream.sh
 useradd --create-home builder
 printf 'builder ALL=(ALL) NOPASSWD: /usr/bin/pacman\n' > /etc/sudoers.d/builder
 chmod 440 /etc/sudoers.d/builder
